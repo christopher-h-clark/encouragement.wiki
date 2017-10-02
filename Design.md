@@ -4,6 +4,6 @@ The Encouragement app is very simple and has a very simple design. Where possibl
 
 # Preferences
 
-Preferences are a standard way to set Android preferences that persist across application sessions. See [Design Preferences] for more information.
+Preferences are a standard way to set Android preferences that persist across application sessions. See [Design Preferences](https://github.com/christopher-h-clark/encouragement/wiki/Design-Preferences) for more information.
 
 # References
