@@ -1,10 +1,9 @@
-1. (What is the purpose of the Encouragement App?)[#what-is-the-purpose] 
+1. [What is the purpose of the Encouragement App?](#what-is-the-purpose-of-the-encouragement-app)
 
 The Encouragement app was built to help a child focus on his school work.
 
-# What is the purpose
+# What is the purpose of the Encouragement app?
 
- of the Encouragement App?
 
 * Purpose
 * Theory
