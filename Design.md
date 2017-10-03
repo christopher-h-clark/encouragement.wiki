@@ -4,6 +4,34 @@ The Encouragement app is very simple and has a very simple design. Where possibl
 
 # Preferences
 
-Preferences are a standard way to set Android preferences that persist across application sessions. See [Design Preferences](https://github.com/christopher-h-clark/encouragement/wiki/Design-Preferences) for more information.
+The preferences for the Encouragement app use the standard Android facility for preferences. Only two preference settings are required: (1) enabling/disabling the encouragements and (2) setting the interval between encouragements.
 
-# References
+## Approach
+
+The following standard preference structures represent the Encouragement app's preferences:
+
+* Enabling/disabling the encouragements uses a `SwitchPreference`, which is a straightforward way to turn flags on and off.
+* The interval between encouragements uses an `EditTextPreference`. By default, this preference type accepts any characters. The "android:digits" attribute restricts the valid characters.
+
+### Material Design
+
+According to the [Android Material Design Guidelines](https://material.io/guidelines/), the summary for a preference that uses a second screen for data entry (like the `EditTextPreference`) should show the current setting in its summary text. There are two aspects to accomplishing this:
+
+* When first displaying the preferences, the summary must be initialized to the current value. In the `onCreate()` event handler for the `PreferenceFragment` that handles encouragement preferences, it gets the preference and sets its summary to the current value. For example:
+
+    EditTextPreference intervalPref = (EditTextPreference)findPreference("pref_encouragement_interval");
+    String summary = String.format("%d seconds", intervalPref.getText());
+    intervalPref.setSummary(summary);
+
+* When the user updates the preference setting, the summary must be updated to the new value. Doing so requires the `PreferenceFragment` to implement the `OnSharedPreferenceChangeListener` interface. In the `onSharedPreferenceChanged()` event handler, it updates the summary.
+
+    EditTextPreference intervalPref = (EditTextPreference)findPreference(key);
+    String summary = String.format("%d seconds", intervalPref.getText());
+    intervalPref.setSummary(summary);
+
+### Responding to Preference Changes
+
+The Encouragement app needs to respond immediately to preference changes: starting / stopping the encouragement messages or changing the interval at which they are played. No code is required to do this, as returning to the main activity from the settings activity restarts the app.
+
+# Reference
+* [How can I restrict my EditText input...](https://stackoverflow.com/questions/21828323/how-can-restrict-my-edittext-input-to-some-special-character-like-backslash-t)
