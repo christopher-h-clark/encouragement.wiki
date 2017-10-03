@@ -19,15 +19,15 @@ According to the [Android Material Design Guidelines](https://material.io/guidel
 
 * When first displaying the preferences, the summary must be initialized to the current value. In the `onCreate()` event handler for the `PreferenceFragment` that handles encouragement preferences, it gets the preference and sets its summary to the current value. For example:
 
-    EditTextPreference intervalPref = (EditTextPreference)findPreference("pref_encouragement_interval");
-    String summary = String.format("%d seconds", intervalPref.getText());
-    intervalPref.setSummary(summary);
+      EditTextPreference intervalPref = (EditTextPreference)findPreference("pref_encouragement_interval");
+      String summary = String.format("%d seconds", intervalPref.getText());
+      intervalPref.setSummary(summary);
 
 * When the user updates the preference setting, the summary must be updated to the new value. Doing so requires the `PreferenceFragment` to implement the `OnSharedPreferenceChangeListener` interface. In the `onSharedPreferenceChanged()` event handler, it updates the summary.
 
-    EditTextPreference intervalPref = (EditTextPreference)findPreference(key);
-    String summary = String.format("%d seconds", intervalPref.getText());
-    intervalPref.setSummary(summary);
+      EditTextPreference intervalPref = (EditTextPreference)findPreference(key);
+      String summary = String.format("%d seconds", intervalPref.getText());
+      intervalPref.setSummary(summary);
 
 ### Responding to Preference Changes
 
