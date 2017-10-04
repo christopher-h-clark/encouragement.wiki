@@ -51,7 +51,7 @@ The Encouragement app plays audio in two situations:
 
 ## Approach
 
-The Android class to play audio is `MediaPlayer`.
+The Android class to play audio is `MediaPlayer`. Pre-recorded audio clips are stored as resources under `.../res/raw`. Each clip can be loaded into a `MediaPlayer` instance through `R.raw.<base filename>`. The audio files are loaded at startup, which works well for a small number of audio files and allows them to play nearly instantly. As the number of files grows, trying to retain them all in active memory will become impractical. The trade-off between memory consumption and responsiveness will have to be addressed in the future. Currently, the data size is extremely small, so loading the files into memory at application startup is not problematic.
 
 See [Play sound on button click android](https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android) for more information.
 
