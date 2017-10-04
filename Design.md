@@ -43,5 +43,18 @@ According to the [Android Material Design Guidelines](https://material.io/guidel
 
 The Encouragement app needs to respond immediately to preference changes: starting / stopping the encouragement messages or changing the interval at which they are played. No code is required to do this, as returning to the main activity from the settings activity restarts the app.
 
+# Playing Audio
+
+The Encouragement app plays audio in two situations:
+* Plays an affirmation message when the user presses the "Did it!" button
+* Plays encouragement messages at regular intervals. 
+
+## Approach
+
+The Android class to play audio is `MediaPlayer`.
+
+See [Play sound on button click android](https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android) for more information.
+
 # Reference
 * [How can I restrict my EditText input...](https://stackoverflow.com/questions/21828323/how-can-restrict-my-edittext-input-to-some-special-character-like-backslash-t)
+* [Play sound on button click android](https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android)
