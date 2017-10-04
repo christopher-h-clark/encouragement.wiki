@@ -1,6 +1,6 @@
 # Overview
 
-The preferences for the Encouragement app use the standard Android facility for preferences. Only two preference settings are required: (1) enabling/disabling the encouragements and (2) setting the interval between encouragements.
+Deploying the Encouragement app to a physical device allows it to be used by a child. Using a finger to press the big blue "Did it!" button is so much easier than using a mouse to virtually press the same button in the app running on a virtual device. It's much more satisfying, too.
 
 # Approach
 
