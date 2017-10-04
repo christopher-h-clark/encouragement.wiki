@@ -55,6 +55,21 @@ The Android class to play audio is `MediaPlayer`. Pre-recorded audio clips are s
 
 See [Play sound on button click android](https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android) for more information.
 
+# Periodic Encouragements
+
+The encouragements generally play back at regular intervals. When the user presses the "Did it!" button, the interval resets. Therefore, a user who consistently finishes tasks and presses the "Did it!" button before the encouragement interval elapses may seldom hear the encouragement sounds. The following requirements describe how periodic encouragements behave:
+
+* Without user interaction, periodic encouragements play at a configurable fixed interval.
+* When the user presses the "Did it!" button, period encouragements reset.
+* The user can pause and start periodic encouragements.
+
+## Approach
+
+
+[Timer(Task) = BAD! Do It The Android Way: Use a Handler](http://www.mopri.de/2010/timertask-bad-do-it-the-android-way-use-a-handler/) article about using Android handlers
+
+The [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html) seems to be the best way to handle the Encouragement timer in this app. An introduction to using it appears on [Stack Overflow](https://stackoverflow.com/questions/14376470/scheduling-recurring-task-in-android) with more detail in a [second post about problems](https://stackoverflow.com/questions/27872016/scheduledthreadpoolexecutor-for-a-periodic-task-using-retrofit-just-firing-onc). These discussions do not describe how to correctly turn off the periodic task. To do so, invoke the `cancel()` method on the `ScheduledFuture` returned from the `scheduleAtFixedRate()` method. It's shown in the example in the [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html) documentation, but not specifically mentioned otherwise.
+
 # Reference
 * [How can I restrict my EditText input...](https://stackoverflow.com/questions/21828323/how-can-restrict-my-edittext-input-to-some-special-character-like-backslash-t)
 * [Play sound on button click android](https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android)
