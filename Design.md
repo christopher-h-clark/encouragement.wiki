@@ -2,6 +2,16 @@
 
 The Encouragement app is very simple and has a very simple design. Where possible, it uses standard methods of accomplishing actions, such as preferences.
 
+# Logging
+
+The Encouragement app uses logging to facilitate debugging and development. Log statements are assigned severity according to the following criteria.
+
+* Verbose: Statements that identify execution progress, such as "Made it here!" or "Entering onCreate..."
+* Debug: Statements useful for troubleshooting problems
+* Info: General information statements
+* Warn: Statements that indicate possible problems or inconsistent states, but are easily recoverable.
+* Error: Statements that indicate major problems that may not be recoverable.
+
 # Preferences
 
 The preferences for the Encouragement app use the standard Android facility for preferences. Only two preference settings are required: (1) enabling/disabling the encouragements and (2) setting the interval between encouragements.
