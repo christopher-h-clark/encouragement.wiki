@@ -2,6 +2,7 @@
 1. [How does the Encouragement app work?](#how-does-the-encouragement-app-work)
 1. [How do I use the Encouragement app?](#how-do-i-use-the-encouragement-app)
 1. [How does the Encouragement app perform in practice?](#how-does-the-encouragement-app-perform-in-practice)
+1. [References](#references)
 
 ## What is the purpose of the Encouragement app?
 
@@ -26,3 +27,7 @@ My son uses the Encouragement app when he is doing his homework. He presses the 
 With the most recent changes, it works well. My son smiles when he presses the "Did it!" button and using it seems to improve his focus, overall work pace, and attitude. I want him to enjoy doing his school work. What I find remarkable is that, even though math is the subject that he struggles with the most (in terms of focus and work pace), it's his favorite subject.
 
 Initially, problems with the recurring encouragements rendered the app almost unusable. Once the encouragements were working reliably, we found that they were more distracting than helpful. The problem is that he doesn't work at a steady pace. If he is working a tougher problem, then it might take a little longer for him to get the answer. If I'm sitting next to him, I can encourage him when I see that he's disengaged, but the app doesn't know the difference between disengaging and writing a long word. Playing the encouragement when he's disengaged helps, but if he's on task, it distracts. Therefore, we usually run the app with the encouragements disabled and only use the affirmations he receives when pressing the "Did it!" button.
+
+## References
+* [The Neuroscience of Gamification in Online Learning](http://www.growthengineering.co.uk/the-neuroscience-of-gamification-in-online-learning/)
+* [4 Essential Neurotransmitters in Gamification](https://www.gamified.uk/2015/01/05/neurotransmitters-you-should-know-about-in-gamification/)
