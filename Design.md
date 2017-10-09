@@ -66,11 +66,14 @@ The encouragements generally play back at regular intervals. When the user press
 
 ## Approach
 
+The [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html) seems to be the best way to handle the encouragement timer in this app. An introduction to using it appears on [Stack Overflow](https://stackoverflow.com/questions/14376470/scheduling-recurring-task-in-android) with more detail in a [second post about problems](https://stackoverflow.com/questions/27872016/scheduledthreadpoolexecutor-for-a-periodic-task-using-retrofit-just-firing-onc). These discussions do not describe how to correctly turn off the periodic task. To do so, invoke the `cancel()` method on the `ScheduledFuture` returned from the `scheduleAtFixedRate()` method. It's shown in the example in the [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html) documentation, but not specifically mentioned otherwise.
 
-[Timer(Task) = BAD! Do It The Android Way: Use a Handler](http://www.mopri.de/2010/timertask-bad-do-it-the-android-way-use-a-handler/) article about using Android handlers
-
-The [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html) seems to be the best way to handle the Encouragement timer in this app. An introduction to using it appears on [Stack Overflow](https://stackoverflow.com/questions/14376470/scheduling-recurring-task-in-android) with more detail in a [second post about problems](https://stackoverflow.com/questions/27872016/scheduledthreadpoolexecutor-for-a-periodic-task-using-retrofit-just-firing-onc). These discussions do not describe how to correctly turn off the periodic task. To do so, invoke the `cancel()` method on the `ScheduledFuture` returned from the `scheduleAtFixedRate()` method. It's shown in the example in the [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html) documentation, but not specifically mentioned otherwise.
+If encouragements are enabled, then the `scheduleAtFixedRate()` method on the [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html) is invoked and the returned [ScheduledFuture](https://developer.android.com/reference/java/util/concurrent/ScheduledFuture.html) retained. When the encouragements need to be stopped, the `cancel()` method is invoked on the returned [ScheduledFuture](https://developer.android.com/reference/java/util/concurrent/ScheduledFuture.html) object.
 
 # Reference
 * [How can I restrict my EditText input...](https://stackoverflow.com/questions/21828323/how-can-restrict-my-edittext-input-to-some-special-character-like-backslash-t)
 * [Play sound on button click android](https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android)
+* [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html)
+* [Scheduling recurring task in Android](https://stackoverflow.com/questions/14376470/scheduling-recurring-task-in-android)
+* [ScheduledThreadPoolExecutor for a periodic task using retrofit just firing once](https://stackoverflow.com/questions/27872016/scheduledthreadpoolexecutor-for-a-periodic-task-using-retrofit-just-firing-onc)
+* [ScheduledFuture](https://developer.android.com/reference/java/util/concurrent/ScheduledFuture.html)
