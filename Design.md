@@ -70,6 +70,12 @@ The [ScheduledExecutorService](https://developer.android.com/reference/java/util
 
 If encouragements are enabled, then the `scheduleAtFixedRate()` method on the [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html) is invoked and the returned [ScheduledFuture](https://developer.android.com/reference/java/util/concurrent/ScheduledFuture.html) retained. When the encouragements need to be stopped, the `cancel()` method is invoked on the returned [ScheduledFuture](https://developer.android.com/reference/java/util/concurrent/ScheduledFuture.html) object.
 
+## Unfeasible Approaches
+
+Other approaches that were attempted, but did not work well for this application include:
+* Using handlers as described in [Timer(Task) = BAD! Do It The Android Way: Use a Handler](http://www.mopri.de/2010/timertask-bad-do-it-the-android-way-use-a-handler/)
+* Using Android services as described in [Best Practices for Background Jobs](https://developer.android.com/training/best-background.html)
+
 # Reference
 * [How can I restrict my EditText input...](https://stackoverflow.com/questions/21828323/how-can-restrict-my-edittext-input-to-some-special-character-like-backslash-t)
 * [Play sound on button click android](https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android)
