@@ -81,11 +81,9 @@ Other approaches for implementing periodic encouragements that were attempted, b
 The Encouragement app has just one action: the Settings menu item appears on the Encouragement app's Action Bar. Because there's just one item, it appears all the time and there's no need to implement splitting or overflow. [Better User Interfaces with the Android Action Bar][SitePointActionBar] has an excellent description of how to implement an action bar.
 
 # Reference
-* Echessa, Joyce (2014, April 2). *Better User Interfaces with the Android Action Bar*. Retrieved from [SitePointActionBar].
-* Zalavadia, Biraj (2014, February 17). *How can I restrict my EditText input to some special character like backslash(/),tild(~) etc by soft keyboard in android programmatically*. Retrieved from [StackOverflowRestrictEditText].
-
-(https://stackoverflow.com/questions/21828323/how-can-restrict-my-edittext-input-to-some-special-character-like-backslash-t)
-* [Play sound on button click android](https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android)
+* Echessa, Joyce (2014, April 2). *Better User Interfaces with the Android Action Bar*. Retrieved from [SitePointActionBar][].
+* Zalavadia, Biraj (2014, February 17). *How can I restrict my EditText input to some special character like backslash(/),tild(~) etc by soft keyboard in android programmatically*. Retrieved from [StackOverflowRestrictEditText][].
+* Keale (2013, August 27). *Play sound on button click android*. Retrieved from [https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android][StackOverflowPlaySound]
 * [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html)
 * [Scheduling recurring task in Android](https://stackoverflow.com/questions/14376470/scheduling-recurring-task-in-android)
 * [ScheduledThreadPoolExecutor for a periodic task using retrofit just firing once](https://stackoverflow.com/questions/27872016/scheduledthreadpoolexecutor-for-a-periodic-task-using-retrofit-just-firing-onc)
@@ -93,3 +91,4 @@ The Encouragement app has just one action: the Settings menu item appears on the
 
 [SitePointActionBar]: https://www.sitepoint.com/better-user-interfaces-android-action-bar/ (Better User Interfaces with the Android Action Bar)
 [StackOverflowRestrictEditText]: https://stackoverflow.com/questions/21828323/how-can-restrict-my-edittext-input-to-some-special-character-like-backslash-t (How can I restrict my EditText input...)
+[StackOverflowPlaySound]: https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android (Play sound on button click android)
