@@ -25,7 +25,7 @@ The following standard preference structures represent the Encouragement app's p
 
 ### Material Design
 
-According to the [Android Material Design Guidelines](https://material.io/guidelines/), the summary for a preference that uses a second screen for data entry (like the `EditTextPreference`) should show the current setting in its summary text. There are two aspects to accomplishing this:
+According to the [Android Material Design Guidelines][AndroidMaterialDesign], the summary for a preference that uses a second screen for data entry (like the `EditTextPreference`) should show the current setting in its summary text. There are two aspects to accomplishing this:
 
 * When first displaying the preferences, the summary must be initialized to the current value. In the `onCreate()` event handler for the `PreferenceFragment` that handles encouragement preferences, it gets the preference and sets its summary to the current value. For example:
 
@@ -54,7 +54,7 @@ The Encouragement app plays audio in two situations:
 
 The Android class to play audio is `MediaPlayer`. Pre-recorded audio clips are stored as resources under `.../res/raw`. Each clip can be loaded into a `MediaPlayer` instance through `R.raw.<base filename>`. The audio files are loaded at startup, which works well for a small number of audio files and allows them to play nearly instantly. As the number of files grows, trying to retain them all in active memory will become impractical. The trade-off between memory consumption and responsiveness will have to be addressed in the future. Currently, the data size is extremely small, so loading the files into memory at application startup is not problematic.
 
-See [Play sound on button click android](https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android) for more information.
+See [Play sound on button click android][StackOverflowPlaySound] for more information.
 
 # Periodic Encouragements
 
@@ -66,9 +66,9 @@ The encouragements generally play back at regular intervals. When the user press
 
 ## Approach
 
-The [ScheduledExecutorService][] seems to be the best way to handle the encouragement timer in this app. An introduction to using it appears on [Stack Overflow](https://stackoverflow.com/questions/14376470/scheduling-recurring-task-in-android). To turn off the periodic task, invoke the `cancel()` method on the `ScheduledFuture` returned from the `scheduleAtFixedRate()` method. It's shown in the example in the [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html) documentation, but not specifically mentioned otherwise.
+The [ScheduledExecutorService][] seems to be the best way to handle the encouragement timer in this app. An introduction to using it appears on [Stack Overflow][StackOverflowRecurringTask]. To turn off the periodic task, invoke the `cancel()` method on the `ScheduledFuture` returned from the `scheduleAtFixedRate()` method. It's shown in the example in the [ScheduledExecutorService] documentation, but not specifically mentioned otherwise.
 
-If encouragements are enabled, then the `scheduleAtFixedRate()` method on the [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html) is invoked and the returned [ScheduledFuture](https://developer.android.com/reference/java/util/concurrent/ScheduledFuture.html) retained. When the encouragements need to be stopped, the `cancel()` method is invoked on the returned [ScheduledFuture](https://developer.android.com/reference/java/util/concurrent/ScheduledFuture.html) object.
+If encouragements are enabled, then the `scheduleAtFixedRate()` method on the [ScheduledExecutorService] is invoked and the returned [ScheduledFuture] retained. When the encouragements need to be stopped, the `cancel()` method is invoked on the returned [ScheduledFuture] object.
 
 ## Unfeasible Approaches
 
@@ -88,6 +88,7 @@ The Encouragement app has just one action: the Settings menu item appears on the
 * Maid786 and David (2016, February 8). *Scheduling recurring task in Android*. Retrieved from [https://stackoverflow.com/questions/14376470/scheduling-recurring-task-in-android][StackOverflowRecurringTask].
 * Android.com. *ScheduledFuture*. Retrieved from [https://developer.android.com/reference/java/util/concurrent/ScheduledFuture.html][ScheduledFuture].
 
+[AndroidMaterialDesign]: https://material.io/guidelines/ (Android Material Design)
 [SitePointActionBar]: https://www.sitepoint.com/better-user-interfaces-android-action-bar/ (Better User Interfaces with the Android Action Bar)
 [StackOverflowRestrictEditText]: https://stackoverflow.com/questions/21828323/how-can-restrict-my-edittext-input-to-some-special-character-like-backslash-t (How can I restrict my EditText input...)
 [StackOverflowPlaySound]: https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android (Play sound on button click android)
