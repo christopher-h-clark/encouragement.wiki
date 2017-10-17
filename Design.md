@@ -72,14 +72,21 @@ If encouragements are enabled, then the `scheduleAtFixedRate()` method on the [S
 
 ## Unfeasible Approaches
 
-Other approaches that were attempted, but did not work well for this application include:
+Other approaches for implementing periodic encouragements that were attempted, but did not work well for this application include:
 * Using handlers as described in [Timer(Task) = BAD! Do It The Android Way: Use a Handler](http://www.mopri.de/2010/timertask-bad-do-it-the-android-way-use-a-handler/)
 * Using Android services as described in [Best Practices for Background Jobs](https://developer.android.com/training/best-background.html)
 
+# Menu Bar
+
+The Encouragement app has just one action: the Settings menu item appears on the Encouragement app's Action Bar. Because there's just one item, it appears all the time and there's no need to implement splitting or overflow. [Better User Interfaces with the Android Action Bar][SitePointActionBar] has an excellent description of how to implement an action bar.
+
 # Reference
+* [Better User Interfaces with the Android Action Bar](https://www.sitepoint.com/better-user-interfaces-android-action-bar/)
 * [How can I restrict my EditText input...](https://stackoverflow.com/questions/21828323/how-can-restrict-my-edittext-input-to-some-special-character-like-backslash-t)
 * [Play sound on button click android](https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android)
 * [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html)
 * [Scheduling recurring task in Android](https://stackoverflow.com/questions/14376470/scheduling-recurring-task-in-android)
 * [ScheduledThreadPoolExecutor for a periodic task using retrofit just firing once](https://stackoverflow.com/questions/27872016/scheduledthreadpoolexecutor-for-a-periodic-task-using-retrofit-just-firing-onc)
 * [ScheduledFuture](https://developer.android.com/reference/java/util/concurrent/ScheduledFuture.html)
+
+[SitePointActionBar]: https://www.sitepoint.com/better-user-interfaces-android-action-bar/ (Better User Interfaces with the Android Action Bar)
