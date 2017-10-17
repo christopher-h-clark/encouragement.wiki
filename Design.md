@@ -66,7 +66,7 @@ The encouragements generally play back at regular intervals. When the user press
 
 ## Approach
 
-The [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html) seems to be the best way to handle the encouragement timer in this app. An introduction to using it appears on [Stack Overflow](https://stackoverflow.com/questions/14376470/scheduling-recurring-task-in-android) with more detail in a [second post about problems](https://stackoverflow.com/questions/27872016/scheduledthreadpoolexecutor-for-a-periodic-task-using-retrofit-just-firing-onc). These discussions do not describe how to correctly turn off the periodic task. To do so, invoke the `cancel()` method on the `ScheduledFuture` returned from the `scheduleAtFixedRate()` method. It's shown in the example in the [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html) documentation, but not specifically mentioned otherwise.
+The [ScheduledExecutorService][] seems to be the best way to handle the encouragement timer in this app. An introduction to using it appears on [Stack Overflow](https://stackoverflow.com/questions/14376470/scheduling-recurring-task-in-android). To turn off the periodic task, invoke the `cancel()` method on the `ScheduledFuture` returned from the `scheduleAtFixedRate()` method. It's shown in the example in the [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html) documentation, but not specifically mentioned otherwise.
 
 If encouragements are enabled, then the `scheduleAtFixedRate()` method on the [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html) is invoked and the returned [ScheduledFuture](https://developer.android.com/reference/java/util/concurrent/ScheduledFuture.html) retained. When the encouragements need to be stopped, the `cancel()` method is invoked on the returned [ScheduledFuture](https://developer.android.com/reference/java/util/concurrent/ScheduledFuture.html) object.
 
@@ -81,14 +81,17 @@ Other approaches for implementing periodic encouragements that were attempted, b
 The Encouragement app has just one action: the Settings menu item appears on the Encouragement app's Action Bar. Because there's just one item, it appears all the time and there's no need to implement splitting or overflow. [Better User Interfaces with the Android Action Bar][SitePointActionBar] has an excellent description of how to implement an action bar.
 
 # Reference
-* Echessa, Joyce (2014, April 2). *Better User Interfaces with the Android Action Bar*. Retrieved from [SitePointActionBar][].
-* Zalavadia, Biraj (2014, February 17). *How can I restrict my EditText input to some special character like backslash(/),tild(~) etc by soft keyboard in android programmatically*. Retrieved from [StackOverflowRestrictEditText][].
-* Keale (2013, August 27). *Play sound on button click android*. Retrieved from [https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android][StackOverflowPlaySound]
-* [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html)
-* [Scheduling recurring task in Android](https://stackoverflow.com/questions/14376470/scheduling-recurring-task-in-android)
-* [ScheduledThreadPoolExecutor for a periodic task using retrofit just firing once](https://stackoverflow.com/questions/27872016/scheduledthreadpoolexecutor-for-a-periodic-task-using-retrofit-just-firing-onc)
-* [ScheduledFuture](https://developer.android.com/reference/java/util/concurrent/ScheduledFuture.html)
+* Echessa, Joyce (2014, April 2). *Better User Interfaces with the Android Action Bar*. Retrieved from [https://www.sitepoint.com/better-user-interfaces-android-action-bar/][SitePointActionBar].
+* Zalavadia, Biraj (2014, February 17). *How can I restrict my EditText input to some special character like backslash(/),tild(~) etc by soft keyboard in android programmatically*. Retrieved from [https://stackoverflow.com/questions/21828323/how-can-restrict-my-edittext-input-to-some-special-character-like-backslash-t][StackOverflowRestrictEditText].
+* Keale (2013, August 27). *Play sound on button click android*. Retrieved from [https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android][StackOverflowPlaySound].
+* Android.com. *ScheduledExecutorService*. Retrieved from [https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html][ScheduledExecutorService].
+* Maid786 and David (2016, February 8). *Scheduling recurring task in Android*. Retrieved from [https://stackoverflow.com/questions/14376470/scheduling-recurring-task-in-android][StackOverflowRecurringTask].
+* Android.com. *ScheduledFuture*. Retrieved from [https://developer.android.com/reference/java/util/concurrent/ScheduledFuture.html][ScheduledFuture].
 
 [SitePointActionBar]: https://www.sitepoint.com/better-user-interfaces-android-action-bar/ (Better User Interfaces with the Android Action Bar)
 [StackOverflowRestrictEditText]: https://stackoverflow.com/questions/21828323/how-can-restrict-my-edittext-input-to-some-special-character-like-backslash-t (How can I restrict my EditText input...)
 [StackOverflowPlaySound]: https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android (Play sound on button click android)
+[StackOverflowPeriodicTask]: https://stackoverflow.com/questions/27872016/scheduledthreadpoolexecutor-for-a-periodic-task-using-retrofit-just-firing-onc (ScheduledThreadPoolExecutor for a periodic task using retrofit just firing once)
+[StackOverflowRecurringTask]: https://stackoverflow.com/questions/14376470/scheduling-recurring-task-in-android (Scheduling recurring task in Android)
+[ScheduledExecutorService]: https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html
+[ScheduledFuture]: https://developer.android.com/reference/java/util/concurrent/ScheduledFuture.html (ScheduledFuture)
