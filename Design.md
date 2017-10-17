@@ -81,7 +81,7 @@ Other approaches for implementing periodic encouragements that were attempted, b
 The Encouragement app has just one action: the Settings menu item appears on the Encouragement app's Action Bar. Because there's just one item, it appears all the time and there's no need to implement splitting or overflow. [Better User Interfaces with the Android Action Bar][SitePointActionBar] has an excellent description of how to implement an action bar.
 
 # Reference
-* [Better User Interfaces with the Android Action Bar](https://www.sitepoint.com/better-user-interfaces-android-action-bar/)
+* Echessa, Joyce (2014, April 2). *Better User Interfaces with the Android Action Bar*. Retrieved from https://www.sitepoint.com/better-user-interfaces-android-action-bar/
 * [How can I restrict my EditText input...](https://stackoverflow.com/questions/21828323/how-can-restrict-my-edittext-input-to-some-special-character-like-backslash-t)
 * [Play sound on button click android](https://stackoverflow.com/questions/18459122/play-sound-on-button-click-android)
 * [ScheduledExecutorService](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.html)
