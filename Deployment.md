@@ -4,10 +4,17 @@ Deploying the Encouragement app to a physical device allows it to be used by a c
 
 # Approach
 
-The following standard preference structures represent the Encouragement app's preferences:
+The first step in deploying an app is to create a signed APK. From the Build menu, select "Generate Signed APK..." and follow the series of dialogs to generate a signed APK.
 
-* Enabling/disabling the encouragements uses a SwitchPreference, which is a straightforward way to turn flags on and off.
-* The interval between encouragements uses an EditTextPreference. While straightforward, the user experience of popping up an extra dialog to enter a single number seems excessive. Also, by default, this preference type accepts any characters. The "android:digits" attribute can restrict the valid characters.
+Given a signed APK, the `adb` tool can be used to install it on the device. Connect the device to the computer with a USB cable that supports data. Some don't work for data transfer, so if the device doesn't show up, perhaps a different cable will work better.
+
+To install a signed APK on a device:
+
+    $ adb -d install application.apk
+
+To reinstall an application on a device
+
+    $ adb -d install -r application.apk
 
 # Reference
-* [How can I restrict my EditText input...](https://stackoverflow.com/questions/21828323/how-can-restrict-my-edittext-input-to-some-special-character-like-backslash-t)
+* haseman and Paul Verest (2014, September 30). *How to install/replace on Android without using Eclipse*. Retrieved from https://stackoverflow.com/questions/2525074/how-to-install-replace-on-android-without-using-eclipse.
